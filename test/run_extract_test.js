@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+const html = fs.readFileSync(path.join(__dirname, 'fixtures/chat_sergei.html'), 'utf8');
+const dom = new JSDOM(html, { runScripts: 'outside-only' });
+dom.window.eval(fs.readFileSync(path.join(__dirname, '../extension/extract.js'), 'utf8'));
+const X = dom.window.WeChatExtract;
+const r = X.extractMessages(dom.window.document);
+console.log(JSON.stringify({ chat: r.chat, selfName: r.selfName, messages: r.messages }, null, 1));
+console.log(JSON.stringify(X.extractChatList(dom.window.document), null, 1));

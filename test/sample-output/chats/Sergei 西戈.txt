@@ -1,0 +1,10 @@
+Чат: Sergei 西戈
+Сообщений: 7
+
+[17:40] Sergei 西戈: Привет!
+[17:55] я (Sergey): Test 23
+[17:59] я (Sergey): привет 666[Smile]
+[17:59] Sergei 西戈: [图片]  <image>
+[17:59] система: You recalled a message.  <system>
+[17:59] я (Sergey): [文件] price.xlsx  <file>
+[17:40] Sergei 西戈: новое сообщение

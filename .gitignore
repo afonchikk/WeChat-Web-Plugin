@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Files written by local_receiver.py. Keep the folder note.
+output/*
+!output/README.txt

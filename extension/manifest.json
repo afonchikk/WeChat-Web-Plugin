@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "WeChat Web: чтение сообщений",
+  "version": "0.1.0",
+  "description": "Читает открытый чат и список чатов в веб-версии WeChat (wx.qq.com) и сохраняет их в файл на этом компьютере. Ничего не отправляет в WeChat.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://wx.qq.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://wx.qq.com/*"],
+      "js": ["extract.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "WeChat Web: чтение сообщений",
+    "default_popup": "popup.html"
+  }
+}

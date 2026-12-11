@@ -1,0 +1,126 @@
+{
+  "source": "wx.qq.com",
+  "exportedAt": "2026-12-11T10:25:20.046Z",
+  "account": "Sergey",
+  "openChat": "Sergei 西戈",
+  "lastCaptureAt": "2026-12-11T10:25:20.043Z",
+  "chatListUpdatedAt": "2026-12-11T10:25:20.043Z",
+  "chatList": [
+    {
+      "name": "Pinned A",
+      "time": "",
+      "preview": "",
+      "unread": "",
+      "active": false,
+      "pinned": true,
+      "muted": false
+    },
+    {
+      "name": "Sergei 西戈",
+      "time": "17:59",
+      "preview": "привет 666",
+      "unread": "",
+      "active": true,
+      "pinned": false,
+      "muted": false
+    },
+    {
+      "name": "Group X",
+      "time": "16:10",
+      "preview": "ok",
+      "unread": "2",
+      "active": false,
+      "pinned": false,
+      "muted": false
+    }
+  ],
+  "messageCount": 7,
+  "chats": {
+    "Sergei 西戈": [
+      {
+        "seq": 1,
+        "msgId": "900001",
+        "direction": "incoming",
+        "sender": "Sergei 西戈",
+        "timeLabel": "17:40",
+        "type": "text",
+        "text": "Привет!",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 2,
+        "msgId": "900002",
+        "direction": "outgoing",
+        "sender": "Sergey",
+        "timeLabel": "17:55",
+        "type": "text",
+        "text": "Test 23",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 3,
+        "msgId": "900003",
+        "direction": "outgoing",
+        "sender": "Sergey",
+        "timeLabel": "17:59",
+        "type": "text",
+        "text": "привет 666[Smile]",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 4,
+        "msgId": "900004",
+        "direction": "incoming",
+        "sender": "Sergei 西戈",
+        "timeLabel": "17:59",
+        "type": "image",
+        "text": "[图片]",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 5,
+        "msgId": null,
+        "direction": "system",
+        "sender": "",
+        "timeLabel": "17:59",
+        "type": "system",
+        "text": "You recalled a message.",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 6,
+        "msgId": "900005",
+        "direction": "outgoing",
+        "sender": "Sergey",
+        "timeLabel": "17:59",
+        "type": "file",
+        "text": "[文件] price.xlsx",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:17.035Z",
+        "updatedAt": null
+      },
+      {
+        "seq": 7,
+        "msgId": "900006",
+        "direction": "incoming",
+        "sender": "Sergei 西戈",
+        "timeLabel": "17:40",
+        "type": "text",
+        "text": "новое сообщение",
+        "isGroup": false,
+        "firstSeenAt": "2026-12-11T10:25:18.540Z",
+        "updatedAt": null
+      }
+    ]
+  }
+}

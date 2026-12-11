@@ -1,0 +1,506 @@
+<!doctype html><html><head><meta charset="utf-8"><title>fixture</title></head><body>
+<div class="panel"><div class="header"><div class="avatar"><img class="img"></div>
+<div class="info"><h3 class="nickname"><span class="display_name">Sergey</span></h3></div></div></div>
+<div class="nav_view"><div class="chat_list scrollbar-dynamic" id="J_NavChatScrollBody"><div class="chat_item slide-left top" ng-if="!chatContact.isShieldUser()" data-username="{{chatContact.UserName}}" ng-click="itemClick(chatContact.UserName)" ng-class="{'active': (chatContact.UserName == currentUserName),'top':chatContact.isTop()}" data-cm="{&quot;type&quot;:&quot;chat&quot;,&quot;username&quot;:&quot;{{chatContact.UserName}}&quot;}">
+
+            <div class="ext">
+                <p class="attr"></p>
+                
+            </div>
+
+            <div class="avatar">
+                <img class="img" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{chatContact.HeadImgUrl}}" alt="">
+
+                
+
+                
+
+            </div>
+
+            <div class="info">
+                <h3 class="nickname">
+                    <span class="nickname_text" ng-bind-html="chatContact.getDisplayName()">Pinned A</span>
+                    <!--<span class="nickname_count" ng-if="chatContact.MemberList.length">({{chatContact.MemberList.length}})</span>-->
+                </h3>
+
+                <p class="msg" ng-if="chatContact.MMDigest"></p>
+            </div>
+        </div>
+<div class="chat_item slide-left active" ng-if="!chatContact.isShieldUser()" data-username="{{chatContact.UserName}}" ng-click="itemClick(chatContact.UserName)" ng-class="{'active': (chatContact.UserName == currentUserName),'top':chatContact.isTop()}" data-cm="{&quot;type&quot;:&quot;chat&quot;,&quot;username&quot;:&quot;{{chatContact.UserName}}&quot;}">
+
+            <div class="ext">
+                <p class="attr">17:59</p>
+                
+            </div>
+
+            <div class="avatar">
+                <img class="img" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{chatContact.HeadImgUrl}}" alt="">
+
+                
+
+                
+
+            </div>
+
+            <div class="info">
+                <h3 class="nickname">
+                    <span class="nickname_text" ng-bind-html="chatContact.getDisplayName()">Sergei 西戈</span>
+                    <!--<span class="nickname_count" ng-if="chatContact.MemberList.length">({{chatContact.MemberList.length}})</span>-->
+                </h3>
+
+                <p class="msg" ng-if="chatContact.MMDigest">привет 666</p>
+            </div>
+        </div>
+<div class="chat_item slide-left" ng-if="!chatContact.isShieldUser()" data-username="{{chatContact.UserName}}" ng-click="itemClick(chatContact.UserName)" ng-class="{'active': (chatContact.UserName == currentUserName),'top':chatContact.isTop()}" data-cm="{&quot;type&quot;:&quot;chat&quot;,&quot;username&quot;:&quot;{{chatContact.UserName}}&quot;}">
+
+            <div class="ext">
+                <p class="attr">16:10</p>
+                
+            </div>
+
+            <div class="avatar">
+                <img class="img" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{chatContact.HeadImgUrl}}" alt="">
+
+                
+
+                
+
+            <i class="icon web_wechat_reddot_middle">2</i></div>
+
+            <div class="info">
+                <h3 class="nickname">
+                    <span class="nickname_text" ng-bind-html="chatContact.getDisplayName()">Group X</span>
+                    <!--<span class="nickname_count" ng-if="chatContact.MemberList.length">({{chatContact.MemberList.length}})</span>-->
+                </h3>
+
+                <p class="msg" ng-if="chatContact.MMDigest">ok</p>
+            </div>
+        </div></div></div>
+<div id="chatArea" class="box chat">
+  <div class="box_hd"><div class="title_wrap"><div class="title poi"><a class="title_name">Sergei 西戈</a></div></div></div>
+  <div class="box_bd chat_bd scrollbar-dynamic"><div><div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    
+    <div ng-switch-default="" class="message you" ng-class="{&quot;you&quot;:!message.MMIsSend,&quot;me&quot;:message.MMIsSend,&quot;first&quot;:($index==0&amp;&amp;!message.MMTime)}">
+        <div ng-if="message.MMTime||(newMsg &amp;&amp; newMsg==message)" class="message_system"><div ng-if="(message.MMTime&amp;&amp;!(newMsg &amp;&amp; newMsg==message))" class="content">17:40</div></div>
+
+
+
+        <img class="avatar" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{getUserContact(message.MMActualSender,message.MMPeerUserName).HeadImgUrl}}" data-cm="{&quot;type&quot;:&quot;avatar&quot;,&quot;username&quot;:&quot;{{message.MMActualSender}}&quot;,&quot;isFriend&quot;:&quot;{{getUserContact(message.MMActualSender,message.MMPeerUserName).isContact()}}&quot;}" title="Sergei 西戈" ng-click="showProfile($event,message.MMActualSender)">
+        <div class="content">
+            
+            <div class="bubble js_message_bubble" ng-if="message.MsgType != CONF.MSGTYPE_EMOTICON" ng-class="{&quot;bubble_default left&quot;:!message.MMIsSend,&quot;bubble_primary right&quot;:message.MMIsSend, &quot;arrow_primary&quot;: message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_URL, &quot;no_arrow&quot;: message.MsgType == CONF.MSGTYPE_IMAGE || message.MsgType == CONF.MSGTYPE_MICROVIDEO || message.MsgType == CONF.MSGTYPE_VIDEO}" data-cm="{&quot;type&quot;:&quot;message&quot;,&quot;actualSender&quot;:&quot;@x&quot;,
+                 &quot;msgType&quot;:&quot;1&quot;,&quot;subType&quot;:0,&quot;msgId&quot;:&quot;900001&quot;}">
+
+                <!--news消息-->
+                
+
+                <!--红包消息-->
+                
+                <!--纯文本消息-->
+                <div class="bubble_cont" ng-if="message.MsgType == CONF.MSGTYPE_TEXT &amp;&amp; message.SubMsgType != CONF.MSGTYPE_LOCATION">
+                    <div class="plain">
+                        <pre class="js_message_plain" ng-bind-html="message.MMActualContent">Привет!</pre>
+                        
+                        
+                    </div>
+                </div>
+
+                <!-- 地理消息 -->
+                
+
+
+
+                <!--图片消息-->
+                
+
+                <!--语音消息-->
+                
+
+                <!--视频消息 todo-->
+                
+
+                <!--小视频消息-->
+                
+
+
+                <!--名片消息-->
+                
+
+
+
+                <!--朋友验证消息-->
+                
+
+                <!--链接消息-->
+                
+
+                <!--附件-->
+                
+
+                <!-- 模版消息 -->
+                
+
+            </div>
+
+            <!--表情消息-->
+            
+
+
+
+        </div>
+    </div>
+</div>
+</div>
+<div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    
+    <div ng-switch-default="" class="message me" ng-class="{&quot;you&quot;:!message.MMIsSend,&quot;me&quot;:message.MMIsSend,&quot;first&quot;:($index==0&amp;&amp;!message.MMTime)}">
+        <div ng-if="message.MMTime||(newMsg &amp;&amp; newMsg==message)" class="message_system"><div ng-if="(message.MMTime&amp;&amp;!(newMsg &amp;&amp; newMsg==message))" class="content">17:55</div></div>
+
+
+
+        <img class="avatar" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{getUserContact(message.MMActualSender,message.MMPeerUserName).HeadImgUrl}}" data-cm="{&quot;type&quot;:&quot;avatar&quot;,&quot;username&quot;:&quot;{{message.MMActualSender}}&quot;,&quot;isFriend&quot;:&quot;{{getUserContact(message.MMActualSender,message.MMPeerUserName).isContact()}}&quot;}" title="Sergei 西戈" ng-click="showProfile($event,message.MMActualSender)">
+        <div class="content">
+            
+            <div class="bubble js_message_bubble" ng-if="message.MsgType != CONF.MSGTYPE_EMOTICON" ng-class="{&quot;bubble_default left&quot;:!message.MMIsSend,&quot;bubble_primary right&quot;:message.MMIsSend, &quot;arrow_primary&quot;: message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_URL, &quot;no_arrow&quot;: message.MsgType == CONF.MSGTYPE_IMAGE || message.MsgType == CONF.MSGTYPE_MICROVIDEO || message.MsgType == CONF.MSGTYPE_VIDEO}" data-cm="{&quot;type&quot;:&quot;message&quot;,&quot;actualSender&quot;:&quot;@x&quot;,
+                 &quot;msgType&quot;:&quot;1&quot;,&quot;subType&quot;:0,&quot;msgId&quot;:&quot;900002&quot;}">
+
+                <!--news消息-->
+                
+
+                <!--红包消息-->
+                
+                <!--纯文本消息-->
+                <div class="bubble_cont" ng-if="message.MsgType == CONF.MSGTYPE_TEXT &amp;&amp; message.SubMsgType != CONF.MSGTYPE_LOCATION">
+                    <div class="plain">
+                        <pre class="js_message_plain" ng-bind-html="message.MMActualContent">Test 23</pre>
+                        
+                        
+                    </div>
+                </div>
+
+                <!-- 地理消息 -->
+                
+
+
+
+                <!--图片消息-->
+                
+
+                <!--语音消息-->
+                
+
+                <!--视频消息 todo-->
+                
+
+                <!--小视频消息-->
+                
+
+
+                <!--名片消息-->
+                
+
+
+
+                <!--朋友验证消息-->
+                
+
+                <!--链接消息-->
+                
+
+                <!--附件-->
+                
+
+                <!-- 模版消息 -->
+                
+
+            </div>
+
+            <!--表情消息-->
+            
+
+
+
+        </div>
+    </div>
+</div>
+</div>
+<div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    
+    <div ng-switch-default="" class="message me" ng-class="{&quot;you&quot;:!message.MMIsSend,&quot;me&quot;:message.MMIsSend,&quot;first&quot;:($index==0&amp;&amp;!message.MMTime)}">
+        <div ng-if="message.MMTime||(newMsg &amp;&amp; newMsg==message)" class="message_system"><div ng-if="(message.MMTime&amp;&amp;!(newMsg &amp;&amp; newMsg==message))" class="content">17:59</div></div>
+
+
+
+        <img class="avatar" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{getUserContact(message.MMActualSender,message.MMPeerUserName).HeadImgUrl}}" data-cm="{&quot;type&quot;:&quot;avatar&quot;,&quot;username&quot;:&quot;{{message.MMActualSender}}&quot;,&quot;isFriend&quot;:&quot;{{getUserContact(message.MMActualSender,message.MMPeerUserName).isContact()}}&quot;}" title="Sergei 西戈" ng-click="showProfile($event,message.MMActualSender)">
+        <div class="content">
+            
+            <div class="bubble js_message_bubble" ng-if="message.MsgType != CONF.MSGTYPE_EMOTICON" ng-class="{&quot;bubble_default left&quot;:!message.MMIsSend,&quot;bubble_primary right&quot;:message.MMIsSend, &quot;arrow_primary&quot;: message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_URL, &quot;no_arrow&quot;: message.MsgType == CONF.MSGTYPE_IMAGE || message.MsgType == CONF.MSGTYPE_MICROVIDEO || message.MsgType == CONF.MSGTYPE_VIDEO}" data-cm="{&quot;type&quot;:&quot;message&quot;,&quot;actualSender&quot;:&quot;@x&quot;,
+                 &quot;msgType&quot;:&quot;1&quot;,&quot;subType&quot;:0,&quot;msgId&quot;:&quot;900003&quot;}">
+
+                <!--news消息-->
+                
+
+                <!--红包消息-->
+                
+                <!--纯文本消息-->
+                <div class="bubble_cont" ng-if="message.MsgType == CONF.MSGTYPE_TEXT &amp;&amp; message.SubMsgType != CONF.MSGTYPE_LOCATION">
+                    <div class="plain">
+                        <pre class="js_message_plain" ng-bind-html="message.MMActualContent">привет 666<img class="emoji emoji1f604" text="[Smile]"></pre>
+                        
+                        
+                    </div>
+                </div>
+
+                <!-- 地理消息 -->
+                
+
+
+
+                <!--图片消息-->
+                
+
+                <!--语音消息-->
+                
+
+                <!--视频消息 todo-->
+                
+
+                <!--小视频消息-->
+                
+
+
+                <!--名片消息-->
+                
+
+
+
+                <!--朋友验证消息-->
+                
+
+                <!--链接消息-->
+                
+
+                <!--附件-->
+                
+
+                <!-- 模版消息 -->
+                
+
+            </div>
+
+            <!--表情消息-->
+            
+
+
+
+        </div>
+    </div>
+</div>
+</div>
+<div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    
+    <div ng-switch-default="" class="message you" ng-class="{&quot;you&quot;:!message.MMIsSend,&quot;me&quot;:message.MMIsSend,&quot;first&quot;:($index==0&amp;&amp;!message.MMTime)}">
+        
+
+
+
+        <img class="avatar" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{getUserContact(message.MMActualSender,message.MMPeerUserName).HeadImgUrl}}" data-cm="{&quot;type&quot;:&quot;avatar&quot;,&quot;username&quot;:&quot;{{message.MMActualSender}}&quot;,&quot;isFriend&quot;:&quot;{{getUserContact(message.MMActualSender,message.MMPeerUserName).isContact()}}&quot;}" title="Sergei 西戈" ng-click="showProfile($event,message.MMActualSender)">
+        <div class="content">
+            
+            <div class="bubble js_message_bubble" ng-if="message.MsgType != CONF.MSGTYPE_EMOTICON" ng-class="{&quot;bubble_default left&quot;:!message.MMIsSend,&quot;bubble_primary right&quot;:message.MMIsSend, &quot;arrow_primary&quot;: message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_URL, &quot;no_arrow&quot;: message.MsgType == CONF.MSGTYPE_IMAGE || message.MsgType == CONF.MSGTYPE_MICROVIDEO || message.MsgType == CONF.MSGTYPE_VIDEO}" data-cm="{&quot;type&quot;:&quot;message&quot;,&quot;actualSender&quot;:&quot;@x&quot;,
+                 &quot;msgType&quot;:&quot;3&quot;,&quot;subType&quot;:0,&quot;msgId&quot;:&quot;900004&quot;}">
+
+                <!--news消息-->
+                
+
+                <!--红包消息-->
+                
+                <!--纯文本消息-->
+                
+
+                <!-- 地理消息 -->
+                
+
+
+
+                <!--图片消息-->
+                <div class="bubble_cont" ng-if="message.MsgType == CONF.MSGTYPE_IMAGE">
+                    <div class="picture" ng-init="imageInit(message,message.MMPreviewSrc || message.MMThumbSrc || getMsgImg(message.MsgId,'slave'))"><!--ng-if="message.MMStatus == CONF.MSG_SEND_STATUS_SUCC"ng-init="(message.MMStatus==CONF.MSG_SEND_STATUS_SUCC)&&(imagesMessagesList.push(getMsgImg(message.MsgId)))" -->
+                        <img class="msg-img" ng-style="message.MMImgStyle" ng-click="previewImg(message)" ng-src="{{message.MMPreviewSrc || message.MMThumbSrc || getMsgImg(message.MsgId,'slave')}}">
+                        <i class="arrow"></i>
+                        <p class="loading" ng-show="message.MMStatus == 1 || message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_FAIL">
+                            <img src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/25x4Rho.gif" alt="">
+                        </p>
+                    </div>
+                </div>
+
+                <!--语音消息-->
+                
+
+                <!--视频消息 todo-->
+                
+
+                <!--小视频消息-->
+                
+
+
+                <!--名片消息-->
+                
+
+
+
+                <!--朋友验证消息-->
+                
+
+                <!--链接消息-->
+                
+
+                <!--附件-->
+                
+
+                <!-- 模版消息 -->
+                
+
+            </div>
+
+            <!--表情消息-->
+            
+
+
+
+        </div>
+    </div>
+</div>
+</div>
+<div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    <div ng-switch-when="10000" ng-init="messageHandle(message);">
+        
+        <p class="message_system"><span class="content" ng-bind-html="message.MMActualContent">You recalled a message.</span></p>
+    </div>
+    
+</div>
+</div>
+<div class="clearfix">
+<div ng-switch="" on="message.MsgType" style="overflow: hidden;" ng-init="contact = getUserContact(message.MMActualSender,message.MMPeerUserName);">
+    <!-- 系统消息 -->
+    
+    <div ng-switch-default="" class="message me" ng-class="{&quot;you&quot;:!message.MMIsSend,&quot;me&quot;:message.MMIsSend,&quot;first&quot;:($index==0&amp;&amp;!message.MMTime)}">
+        
+
+
+
+        <img class="avatar" src="//res.wx.qq.com/t/wx_fed/webwx/res/static/img/_UlECVf.png" mm-src="{{getUserContact(message.MMActualSender,message.MMPeerUserName).HeadImgUrl}}" data-cm="{&quot;type&quot;:&quot;avatar&quot;,&quot;username&quot;:&quot;{{message.MMActualSender}}&quot;,&quot;isFriend&quot;:&quot;{{getUserContact(message.MMActualSender,message.MMPeerUserName).isContact()}}&quot;}" title="Sergei 西戈" ng-click="showProfile($event,message.MMActualSender)">
+        <div class="content">
+            
+            <div class="bubble js_message_bubble" ng-if="message.MsgType != CONF.MSGTYPE_EMOTICON" ng-class="{&quot;bubble_default left&quot;:!message.MMIsSend,&quot;bubble_primary right&quot;:message.MMIsSend, &quot;arrow_primary&quot;: message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_URL, &quot;no_arrow&quot;: message.MsgType == CONF.MSGTYPE_IMAGE || message.MsgType == CONF.MSGTYPE_MICROVIDEO || message.MsgType == CONF.MSGTYPE_VIDEO}" data-cm="{&quot;type&quot;:&quot;message&quot;,&quot;actualSender&quot;:&quot;@x&quot;,
+                 &quot;msgType&quot;:&quot;49&quot;,&quot;subType&quot;:6,&quot;msgId&quot;:&quot;900005&quot;}">
+
+                <!--news消息-->
+                
+
+                <!--红包消息-->
+                
+                <!--纯文本消息-->
+                
+
+                <!-- 地理消息 -->
+                
+
+
+
+                <!--图片消息-->
+                
+
+                <!--语音消息-->
+                
+
+                <!--视频消息 todo-->
+                
+
+                <!--小视频消息-->
+                
+
+
+                <!--名片消息-->
+                
+
+
+
+                <!--朋友验证消息-->
+                
+
+                <!--链接消息-->
+                
+
+                <!--附件-->
+                <div class="bubble_cont primary" ng-if="message.MsgType == CONF.MSGTYPE_APP &amp;&amp; message.AppMsgType == CONF.APPMSGTYPE_ATTACH">
+                    <div class="attach">
+                        <div class="attach_bd">
+                            <div class="cover" ng-switch="" on="message.MMAppMsgFileExt">
+                                <i ng-switch-when="txt" class="icon-txt"></i>
+                                <i ng-switch-when="pdf" class="icon-pdf"></i>
+                                <i ng-switch-when="xls" class="icon-xls"></i>
+                                <i ng-switch-when="xlsx" class="icon-xlsx"></i>
+                                <i ng-switch-when="doc" class="icon-doc"></i>
+                                <i ng-switch-when="docx" class="icon-docx"></i>
+                                <i ng-switch-when="ppt" class="icon-ppt"></i>
+                                <i ng-switch-when="pptx" class="icon-pptx"></i>
+                                <i ng-switch-when="zip" class="icon-zip"></i>
+                                <i ng-switch-when="numbers" class="icon-numbers"></i>
+                                <i ng-switch-when="pages" class="icon-pages"></i>
+                                <i ng-switch-when="key" class="icon-key"></i>
+                                <i ng-switch-default="" class="icon-unknown"></i>
+                            </div>
+                            <div class="cont">
+                                <p class="title" ng-bind="message.FileName">price.xlsx</p>
+                                <div class="opr">
+                                    <span ng-bind="message.MMAppMsgFileSize"></span>
+                                    <span class="sep">|</span>
+
+                                    <a ng-if="message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_QUEUED
+                                    || message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_SENDING
+                                    || message.MMStatus == CONF.MSG_SEND_STATUS_SENDING
+                                    " ng-click="cancelUploadFile(message)" href="javascript:">取消</a>
+                                    <a target="_blank" download="{{message.FileName}}" ng-if="message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_SUCCESS  &amp;&amp; (message.MMStatus == CONF.MSG_SEND_STATUS_SUCC || message.MMStatus === undefined)  " href="{{message.MMAppMsgDownloadUrl}}">下载</a>
+                                    <span ng-if="message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_CANCEL">已取消</span>
+                                    <span ng-if="message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_FAIL || message.MMStatus == CONF.MSG_SEND_STATUS_FAIL">上传失败</span>
+
+                                    <p ng-if="message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_QUEUED || message.MMFileStatus == CONF.MM_SEND_FILE_STATUS_SENDING" class="progress_bar" ng-show="message.MMUploadProgress < 100">
+                                        <span class="progress" ng-style="{width: message.MMUploadProgress + '%'}"></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 模版消息 -->
+                
+
+            </div>
+
+            <!--表情消息-->
+            
+
+
+
+        </div>
+    </div>
+</div>
+</div></div>
+    <div id="prerender" style="visibility:hidden"></div>
+  </div>
+  <div class="box_ft"><pre id="editArea" class="flex edit_area" contenteditable="true"></pre>
+    <a class="btn btn_send" href="javascript:;">发送</a></div>
+</div>
+</body></html>
