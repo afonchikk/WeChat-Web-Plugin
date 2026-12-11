@@ -12,6 +12,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const dom = new JSDOM(fixture, { url: 'https://wx.qq.com/', runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
+  w.__WX_TEST_CONFIG = { autoSweep: false, resweepMs: 0 };
   w.chrome = fake.makeChrome('content', 'https://wx.qq.com/');
   global.chrome = fake.makeChrome('background', 'https://wx.qq.com/');
   global.fetch = fetch;
@@ -21,6 +22,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   w.document.addEventListener('click', () => clicks++, true);
   const editBefore = w.document.getElementById('editArea').innerHTML;
 
+  w.eval(fs.readFileSync(path.join(ext, 'mentions.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(ext, 'extract.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(ext, 'content.js'), 'utf8'));
   require(path.join(ext, 'background.js'));

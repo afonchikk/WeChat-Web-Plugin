@@ -4,29 +4,43 @@
   <meta charset="utf-8">
   <title>WeChat Web: чтение сообщений</title>
   <style>
-    body { font: 13px/1.4 system-ui, sans-serif; width: 340px; margin: 0; padding: 12px; color: #222; }
+    body { font: 13px/1.4 system-ui, sans-serif; width: 380px; margin: 0; padding: 12px; color: #222; }
     h1 { font-size: 14px; margin: 0 0 8px; }
+    h2 { font-size: 13px; margin: 10px 0 4px; }
     .row { margin: 4px 0; }
     .muted { color: #666; }
     .err { color: #b00020; }
     .ok { color: #1b7f3b; }
     button { margin: 4px 4px 0 0; padding: 5px 8px; }
-    pre { white-space: pre-wrap; max-height: 220px; overflow: auto; background: #f5f5f5; padding: 6px; font-size: 12px; }
+    label { display: block; margin: 3px 0; }
+    input[type="text"] { width: 100%; box-sizing: border-box; }
+    pre { white-space: pre-wrap; max-height: 160px; overflow: auto; background: #f5f5f5; padding: 6px; font-size: 12px; }
   </style>
 </head>
 <body>
   <h1>WeChat Web: чтение сообщений</h1>
   <div class="row" id="page">Страница: <span class="muted">проверяю…</span></div>
   <div class="row" id="chat"></div>
+  <div class="row" id="sweep"></div>
   <div class="row" id="count"></div>
   <div class="row" id="delivery"></div>
   <div>
     <button id="scan">Прочитать открытый чат</button>
+    <button id="sweepAll">Прочитать все чаты</button>
     <button id="save">Сохранить в файл на компьютере</button>
     <button id="download">Скачать JSON</button>
   </div>
+  <h2>Автоответ на упоминание</h2>
+  <label><input type="checkbox" id="autoReply"> Отвечать, когда меня упомянули</label>
+  <label><input type="checkbox" id="replyToAtAll"> Отвечать на @всех (@all, @所有人)</label>
+  <div class="muted">По умолчанию на @всех ответа нет: это объявление для всей группы. Имя для @ берётся из шапки wx.qq.com. Если в группе другое прозвище, добавьте его ниже.</div>
+  <div class="row"><input type="text" id="extraNames" placeholder="Дополнительные имена через запятую"></div>
+  <div class="row muted" id="replyHint"></div>
+  <h2>Последние автоответы</h2>
+  <pre id="replies"></pre>
+  <h2>Открытый чат</h2>
   <pre id="preview"></pre>
-  <div class="muted">Плагин только читает. Он ничего не отправляет в WeChat.</div>
+  <div class="muted">Плагин не читает cookies и ключи. Кроме автоответа на упоминание он ничего не отправляет в WeChat. Уже видимые упоминания при первом чтении чата запоминаются и без ответа пропускаются.</div>
   <script src="popup.js"></script>
 </body>
 </html>

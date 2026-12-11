@@ -2,20 +2,29 @@
 """
 Локальный приёмник для расширения «WeChat Web: чтение сообщений».
 
-Расширение отправляет сюда (POST http://127.0.0.1:8765/save) уже прочитанные
-сообщения, а приёмник записывает их в папку output/:
+POST http://127.0.0.1:8765/save  — уже прочитанные сообщения, файлы в output/:
   output/wechat-messages.json          — все сообщения, по чатам
   output/wechat-messages.txt           — то же в читаемом виде
   output/chats/<чат>.json|.txt         — отдельно по каждому чату
+  output/chat-reads.json               — какие чаты прочитаны и когда
+  output/auto-replies.json             — последние автоответы
 
-Приёмник слушает только 127.0.0.1, принимает запросы только от расширения
-Chrome (Origin: chrome-extension://...) и не обращается к WeChat.
+POST http://127.0.0.1:8765/reply — текст автоответа на упоминание.
+Ключ модели читается из переменной окружения или из reply_config.json
+(файл в .gitignore). В репозиторий ключ не кладётся. Если ключа нет,
+приёмник отвечает коротким запасным текстом на языке сообщения.
+
+Приёмник слушает только 127.0.0.1 и не обращается к WeChat.
 """
 import json
 import os
 import re
+import shlex
+import subprocess
 import sys
 import tempfile
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -73,6 +82,34 @@ def chat_text(chat: str, msgs: list) -> str:
     return "\n".join(lines) + "\n"
 
 
+def reads_text(payload: dict) -> str:
+    reads = payload.get("chatReads") or []
+    if not reads:
+        return ""
+    lines = ["Какие чаты прочитаны:"]
+    for r in reads[-80:]:
+        when = fmt_seen(r.get("readAt"))
+        lines.append(
+            f"  - {when} | {r.get('name') or '?'} | {r.get('status') or '?'} | "
+            f"сообщений на экране: {r.get('messageCount', 0)}, новых: {r.get('newMessages', 0)}"
+        )
+    return "\n".join(lines)
+
+
+def replies_text(payload: dict) -> str:
+    rows = payload.get("autoReplies") or []
+    if not rows:
+        return ""
+    lines = ["Автоответы:"]
+    for r in rows[:30]:
+        mark = "отправлен" if r.get("ok") else (r.get("status") or "не отправлен")
+        lines.append(
+            f"  - {fmt_seen(r.get('at'))} [{mark}] {r.get('chat') or '?'}: "
+            f"{(r.get('replyText') or '').replace(chr(10), ' ')}"
+        )
+    return "\n".join(lines)
+
+
 def all_text(payload: dict) -> str:
     lines = [
         "Сообщения из веб-версии WeChat (wx.qq.com)",
@@ -97,6 +134,11 @@ def all_text(payload: dict) -> str:
         lines.append("")
     for chat, msgs in (payload.get("chats") or {}).items():
         lines.append(chat_text(chat, msgs))
+    extra = [reads_text(payload), replies_text(payload)]
+    for block in extra:
+        if block:
+            lines.append(block)
+            lines.append("")
     return "\n".join(lines)
 
 
@@ -108,7 +150,222 @@ def save_payload(payload: dict) -> dict:
         base = os.path.join(OUT, "chats", safe_name(chat))
         atomic_write(base + ".json", json.dumps({"chat": chat, "messages": msgs}, ensure_ascii=False, indent=2) + "\n")
         atomic_write(base + ".txt", chat_text(chat, msgs))
+    if "chatReads" in payload:
+        atomic_write(os.path.join(OUT, "chat-reads.json"), json.dumps(payload.get("chatReads") or [], ensure_ascii=False, indent=2) + "\n")
+    if "autoReplies" in payload:
+        atomic_write(os.path.join(OUT, "auto-replies.json"), json.dumps(payload.get("autoReplies") or [], ensure_ascii=False, indent=2) + "\n")
     return {"ok": True, "messageCount": payload.get("messageCount", 0), "chats": list(chats.keys()), "outputDir": OUT}
+
+
+def detect_lang(text: str) -> str:
+    cyr = len(re.findall(r"[А-Яа-яЁё]", text or ""))
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", text or ""))
+    lat = len(re.findall(r"[A-Za-z]", text or ""))
+    if cjk >= cyr and cjk >= lat and cjk > 0:
+        return "zh"
+    if cyr >= lat and cyr > 0:
+        return "ru"
+    if lat > 0:
+        return "en"
+    if cjk > 0:
+        return "zh"
+    return "en"
+
+
+def strip_mentions(text: str) -> str:
+    # Убираем @токены, чтобы ответ сам не стал новым упоминанием.
+    text = re.sub(r"(^|[\s\u2005\u00a0([{\u300c\u300e\"'])@\S+", r"\1", text or "")
+    return re.sub(r"[ \t]+", " ", text).strip()
+
+
+def clip(text: str, n: int = 80) -> str:
+    text = re.sub(r"\s+", " ", text or "").strip()
+    text = text.replace("«", "").replace("»", "").replace('"', "")
+    if len(text) > n:
+        return text[: n - 1].rstrip() + "…"
+    return text
+
+
+def sanitize_reply(text: str) -> str:
+    text = (text or "").replace("\u200b", "").replace("\u2060", "")
+    text = strip_mentions(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:500]
+
+
+def fallback_reply(payload: dict) -> str:
+    raw = payload.get("text") or ""
+    body = strip_mentions(raw)
+    ctx = []
+    for m in payload.get("context") or []:
+        if m.get("direction") == "outgoing":
+            continue
+        t = strip_mentions(m.get("text") or "")
+        if t:
+            ctx.append(t)
+    lang_source = body or (ctx[-1] if ctx else raw)
+    lang = detect_lang(lang_source)
+    snippet = clip(body or (ctx[-1] if ctx else ""))
+    if lang == "ru":
+        return f"Привет! Увидел: «{snippet}». Сейчас посмотрю." if snippet else "Привет! Я на связи."
+    if lang == "zh":
+        return f"收到。「{snippet}」我看到了，稍后回复。" if snippet else "收到，我看到了。"
+    return f'Hi! Saw this: "{snippet}". I\'ll take a look.' if snippet else "Hi! I'm here."
+
+
+def load_reply_config() -> dict:
+    cfg = {
+        "provider": "fallback",
+        "model": "gpt-4o-mini",
+        "baseUrl": "https://api.openai.com/v1",
+        "apiKeyEnv": "WX_REPLY_API_KEY",
+        "command": "",
+        "_fileKey": "",
+    }
+    path = os.environ.get("WX_REPLY_CONFIG", os.path.join(BASE, "reply_config.json"))
+    if os.path.isfile(path):
+        try:
+            with open(path, encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                for k in ("provider", "model", "baseUrl", "apiKeyEnv", "command"):
+                    if data.get(k) not in (None, ""):
+                        cfg[k] = str(data[k])
+                if data.get("apiKey"):
+                    cfg["_fileKey"] = str(data["apiKey"])
+        except Exception:
+            pass
+    for env, key in (
+        ("WX_REPLY_PROVIDER", "provider"),
+        ("WX_REPLY_MODEL", "model"),
+        ("WX_REPLY_BASE_URL", "baseUrl"),
+        ("WX_REPLY_API_KEY_ENV", "apiKeyEnv"),
+        ("WX_REPLY_COMMAND", "command"),
+    ):
+        if os.environ.get(env):
+            cfg[key] = os.environ[env]
+    return cfg
+
+
+def read_api_key(cfg: dict) -> str:
+    env_name = cfg.get("apiKeyEnv") or "WX_REPLY_API_KEY"
+    if os.environ.get(env_name):
+        return os.environ[env_name]
+    if env_name == "WX_REPLY_API_KEY" and os.environ.get("OPENAI_API_KEY"):
+        return os.environ["OPENAI_API_KEY"]
+    return cfg.get("_fileKey") or ""
+
+
+def reply_status() -> dict:
+    cfg = load_reply_config()
+    return {
+        "provider": (cfg.get("provider") or "fallback"),
+        "keyConfigured": bool(read_api_key(cfg)),
+    }
+
+
+def openai_reply(cfg: dict, payload: dict):
+    key = read_api_key(cfg)
+    if not key:
+        return None
+    transcript = []
+    for m in (payload.get("context") or [])[-12:]:
+        who = m.get("sender") or m.get("direction") or "?"
+        transcript.append(f"{who}: {m.get('text') or ''}")
+    user = {
+        "chat": payload.get("chat") or "",
+        "sender": payload.get("sender") or "",
+        "mention": payload.get("text") or "",
+        "recent": transcript,
+    }
+    body = {
+        "model": cfg.get("model") or "gpt-4o-mini",
+        "temperature": 0.4,
+        "max_tokens": 200,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are replying in WeChat as the account owner. Write ONE short natural reply "
+                    "in the same language as the message that mentioned them. Use the recent chat context. "
+                    "Do not use @mentions. Do not say you are a bot. No quotes around the reply. "
+                    "Keep it under 280 characters."
+                ),
+            },
+            {"role": "user", "content": json.dumps(user, ensure_ascii=False)},
+        ],
+    }
+    url = (cfg.get("baseUrl") or "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(body).encode("utf-8"),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return data["choices"][0]["message"]["content"].strip()
+    except (urllib.error.URLError, KeyError, IndexError, TypeError, json.JSONDecodeError, TimeoutError, OSError):
+        return None
+
+
+def command_reply(cfg: dict, payload: dict):
+    cmd = (cfg.get("command") or "").strip()
+    if not cmd:
+        return None
+    try:
+        argv = shlex.split(cmd)
+    except ValueError:
+        return None
+    if not argv:
+        return None
+    try:
+        proc = subprocess.run(
+            argv,
+            input=json.dumps({
+                "selfName": payload.get("selfName") or "",
+                "chat": payload.get("chat") or "",
+                "isGroup": bool(payload.get("isGroup")),
+                "sender": payload.get("sender") or "",
+                "text": payload.get("text") or "",
+                "context": payload.get("context") or [],
+            }, ensure_ascii=False).encode("utf-8"),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            timeout=20,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if proc.returncode != 0:
+        return None
+    return proc.stdout.decode("utf-8", errors="replace").strip()
+
+
+def generate_reply(payload: dict) -> dict:
+    cfg = load_reply_config()
+    provider = (cfg.get("provider") or "fallback").strip().lower()
+    produced = None
+    source = "fallback"
+    reason = ""
+    if provider == "openai":
+        produced = openai_reply(cfg, payload)
+        if produced:
+            source = "openai"
+        else:
+            reason = "openai unavailable, used fallback"
+    elif provider == "command":
+        produced = command_reply(cfg, payload)
+        if produced:
+            source = "command"
+        else:
+            reason = "command failed, used fallback"
+    text = sanitize_reply(produced) if produced else ""
+    if not text:
+        text = fallback_reply(payload)
+        source = "fallback"
+    return {"ok": True, "text": text, "source": source, "reason": reason}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -145,13 +402,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path.rstrip("/") in ("", "/health"):
-            return self._send(200, {"ok": True, "outputDir": OUT})
+            status = reply_status()
+            return self._send(200, {"ok": True, "outputDir": OUT, "replyProvider": status["provider"], "replyKeyConfigured": status["keyConfigured"]})
         self._send(404, {"ok": False})
 
     def do_POST(self):
         if not self._origin_ok():
             return self._send(403, {"ok": False, "error": "forbidden origin"})
-        if self.path.rstrip("/") != "/save":
+        path = self.path.rstrip("/")
+        if path not in ("/save", "/reply"):
             return self._send(404, {"ok": False})
         try:
             n = int(self.headers.get("Content-Length", "0"))
@@ -163,11 +422,17 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(n).decode("utf-8"))
             if not isinstance(payload, dict):
                 raise ValueError("payload must be an object")
-            res = save_payload(payload)
+            if path == "/reply":
+                res = generate_reply(payload)
+            else:
+                res = save_payload(payload)
         except Exception as e:
             return self._send(400, {"ok": False, "error": str(e)})
         stamp = datetime.now(TZ).strftime("%H:%M:%S")
-        print(f"[{stamp}] сохранено: сообщений {res['messageCount']}, чаты: {', '.join(res['chats']) or '-'}", flush=True)
+        if path == "/reply":
+            print(f"[{stamp}] автоответ: source={res.get('source')} chat={payload.get('chat') or '-'}", flush=True)
+        else:
+            print(f"[{stamp}] сохранено: сообщений {res['messageCount']}, чаты: {', '.join(res['chats']) or '-'}", flush=True)
         self._send(200, res)
 
     def log_message(self, fmt, *args):
