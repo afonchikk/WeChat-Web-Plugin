@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>multi-chat fixture</title></head>
+<body>
+<div class="panel"><div class="header"><div class="info"><h3 class="nickname"><span class="display_name">Sergey</span></h3></div></div></div>
+<div class="nav_view">
+  <div class="chat_list scrollbar-dynamic" id="J_NavChatScrollBody">
+    <div class="chat_item top" data-username="pinned-a">
+      <div class="ext"><p class="attr">16:02</p></div>
+      <div class="info"><h3 class="nickname"><span class="nickname_text">Pinned A</span></h3><p class="msg">второе</p></div>
+    </div>
+    <div class="chat_item active" data-username="sergei-user">
+      <div class="ext"><p class="attr">17:59</p></div>
+      <div class="info"><h3 class="nickname"><span class="nickname_text">Sergei 西戈</span></h3><p class="msg">Пока</p></div>
+    </div>
+    <div class="chat_item" data-username="group-x">
+      <div class="ext"><p class="attr">18:10</p></div>
+      <div class="info"><h3 class="nickname"><span class="nickname_text">Group X</span></h3><p class="msg">без упоминания</p></div>
+    </div>
+    <div class="chat_item" data-username="ghost-user">
+      <div class="ext"><p class="attr">15:00</p></div>
+      <div class="info"><h3 class="nickname"><span class="nickname_text">Ghost</span></h3><p class="msg">нет такого чата</p></div>
+    </div>
+  </div>
+</div>
+<div id="chatArea" class="box chat">
+  <div class="box_hd"><div class="title_wrap"><div class="title"><a class="title_name" data-username="sergei-user">Sergei 西戈</a></div></div></div>
+  <div class="box_bd chat_bd scrollbar-dynamic"><div class="msgs"></div>
+    <div id="prerender" style="visibility:hidden"></div>
+  </div>
+  <div class="box_ft">
+    <pre id="editArea" class="flex edit_area" contenteditable="true"></pre>
+    <a class="btn btn_send" href="javascript:;">发送</a>
+  </div>
+</div>
+
+<template data-chat="sergei-user">
+<div class="clearfix"><div class="message you"><div class="message_system"><div class="content">17:40</div></div><img class="avatar" title="Sergei 西戈"><div class="content"><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"930001"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">Привет</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message me"><div class="message_system"><div class="content">17:55</div></div><img class="avatar" title="Sergey"><div class="content"><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"930002"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">Пока</pre></div></div></div></div></div></div>
+</template>
+
+<template data-chat="pinned-a">
+<div class="clearfix"><div class="message you"><div class="message_system"><div class="content">16:01</div></div><img class="avatar" title="Pinned A"><div class="content"><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"920001"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">первое</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message you"><div class="message_system"><div class="content">16:02</div></div><img class="avatar" title="Pinned A"><div class="content"><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"920002"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">второе</pre></div></div></div></div></div></div>
+</template>
+
+<template data-chat="group-x">
+<div class="clearfix"><div class="message you"><div class="message_system"><div class="content">18:01</div></div><img class="avatar" title="Alice"><div class="content"><h4 class="nickname">Alice</h4><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"910001"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">@Sergey&#8197;старый вопрос</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message you"><img class="avatar" title="Bob"><div class="content"><h4 class="nickname">Bob</h4><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"910002"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">@所有人 собрание в 5</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message me"><img class="avatar" title="Sergey"><div class="content"><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"910003"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">@Alice ок</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message you"><img class="avatar" title="Alice"><div class="content"><h4 class="nickname">Alice</h4><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"910004"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">@Sergey&#8203;&#8288;&#8203; ещё</pre></div></div></div></div></div></div>
+<div class="clearfix"><div class="message you"><img class="avatar" title="Carol"><div class="content"><h4 class="nickname">Carol</h4><div class="bubble js_message_bubble" data-cm='{"type":"message","msgType":"1","subType":0,"msgId":"910005"}'><div class="bubble_cont"><div class="plain"><pre class="js_message_plain">без упоминания</pre></div></div></div></div></div></div>
+</template>
+</body>
+</html>

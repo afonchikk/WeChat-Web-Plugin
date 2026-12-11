@@ -7,8 +7,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 (async () => {
   const dom = new JSDOM(fs.readFileSync(path.join(__dirname, 'fixtures/chat_sergei.html'), 'utf8'), { url: 'https://wx.qq.com/', runScripts: 'outside-only', pretendToBeVisual: true });
   const w = dom.window;
+  w.__WX_TEST_CONFIG = { autoSweep: false, resweepMs: 0 };
   w.chrome = fake.makeChrome('content', 'https://wx.qq.com/');
   global.chrome = fake.makeChrome('background', 'https://wx.qq.com/');
+  w.eval(fs.readFileSync(path.join(ext, 'mentions.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(ext, 'extract.js'), 'utf8'));
   w.eval(fs.readFileSync(path.join(ext, 'content.js'), 'utf8'));
   require(path.join(ext, 'background.js'));

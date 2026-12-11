@@ -8,3 +8,8 @@ __pycache__/
 # Files written by local_receiver.py. Keep the folder note.
 output/*
 !output/README.txt
+
+# Local reply settings. May contain an API key. Never commit.
+reply_config.json
+.env
+*.local.json

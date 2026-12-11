@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node mention_test.js && node order_test.js && node integration_test.js && node sweep_reply_test.js && python3 test_reply.py"
   },
   "keywords": [],
   "author": "",

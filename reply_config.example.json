@@ -1,0 +1,9 @@
+{
+  "_comment": "Скопируйте этот файл в reply_config.json (он в .gitignore). Ключ лучше задать переменной окружения WX_REPLY_API_KEY, поле apiKey оставьте пустым.",
+  "provider": "fallback",
+  "model": "gpt-4o-mini",
+  "baseUrl": "https://api.openai.com/v1",
+  "apiKeyEnv": "WX_REPLY_API_KEY",
+  "apiKey": "",
+  "command": ""
+}
